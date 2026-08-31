@@ -1,0 +1,24 @@
+# En-têtes de sécurité HTTP — format Netlify / Cloudflare Pages.
+# Détecté et appliqué automatiquement par ces deux hébergeurs si ce fichier
+# est déployé à la racine du site (aucune configuration supplémentaire).
+#
+# Pour les autres hébergeurs, voir les fichiers équivalents à la racine du
+# projet : vercel.json (Vercel), .htaccess (Apache), nginx.conf.snippet
+# (Nginx, à coller manuellement dans le bloc server).
+#
+# Le CSP inclut les hachages sha256 des deux petits scripts en ligne du site
+# (anti-clickjacking + armement de l'animation d'entrée). Si le contenu de
+# ces scripts change dans index.html / legal.html / privacy.html, les
+# hachages doivent être recalculés et mis à jour ici ET dans les balises
+# <meta http-equiv="Content-Security-Policy"> de chaque page.
+
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self' 'sha256-AG92/rS9LxOy+VcvZ6LZlyc4B8HYK/N0sNQm/Qs+zCo=' 'sha256-wciyPEsZmoKVzPt6vx5m03EWU27Pujk+aq5CJXpz2tY='; base-uri 'self'; object-src 'none'; form-action 'self' mailto:; connect-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), fullscreen=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  # Ajoutez "; preload" à la ligne HSTS ci-dessus seulement après avoir
+  # soumis le domaine sur https://hstspreload.org/ — un retrait de cette
+  # liste prend ensuite plusieurs mois à se propager dans les navigateurs.

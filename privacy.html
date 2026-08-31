@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité — Atelier 47</title>
+<meta name="description" content="Comment Atelier 47 traite les informations transmises via le formulaire de réservation.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23fa8746' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<!-- En-têtes de sécurité — voir /server-config/ à la racine du projet pour les
+     en-têtes HTTP réels (frame-ancestors, HSTS, Permissions-Policy). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'sha256-wciyPEsZmoKVzPt6vx5m03EWU27Pujk+aq5CJXpz2tY='; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<script>
+(function () {
+  // Casse tout affichage en iframe cross-origin avant que la page ne rende quoi
+  // que ce soit — protection anti-clickjacking. Les en-têtes réels
+  // (frame-ancestors / X-Frame-Options), à poser côté hébergeur, restent la
+  // protection primaire ; voir server-config/ à la racine du projet.
+  if (self !== top) {
+    document.documentElement.style.display = 'none';
+    try { top.location = self.location; } catch (e) {}
+  }
+})();
+</script>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="index.html" aria-label="Atelier 47 — accueil">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Atelier<span class="accent">47</span>
+    </a>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+33184604747">+33 1 84 60 47 47</a>
+      <a class="btn btn-primary btn-sm" href="index.html#contact">Réserver un créneau</a>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="shell">
+    <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Confidentialité</p>
+    <h1>Politique de confidentialité</h1>
+
+    <p class="doc-note"><strong>Site de démonstration</strong> — Atelier 47 est une entreprise fictive. Cette politique de confidentialité illustre une structure conforme au RGPD à titre d'exemple ; elle ne constitue pas un engagement réel de traitement de données.</p>
+
+    <h2>Responsable de traitement</h2>
+    <p>Le responsable du traitement des données collectées via ce site est Atelier 47 (entreprise fictive à des fins de démonstration — voir les <a href="legal.html">mentions légales</a>), 47 rue Oberkampf, 75011 Paris. Contact : <a href="mailto:hello@atelier47.fr">hello@atelier47.fr</a>.</p>
+
+    <h2>Ce que nous collectons</h2>
+    <p>Le formulaire de réservation demande votre nom, votre numéro de téléphone, le véhicule concerné, le type d'intervention souhaité et toute remarque que vous choisissez d'ajouter. Rien d'autre n'est collecté, et le site ne dépose aucun cookie publicitaire ou de mesure d'audience.</p>
+
+    <h2>Finalité et base légale</h2>
+    <p>Ces informations sont utilisées uniquement pour répondre à votre demande de rendez-vous : vous rappeler, préparer un devis et réserver un créneau de diagnostic. La base légale de ce traitement est l'exécution de mesures précontractuelles prises à votre demande (article 6, paragraphe 1, point b, du RGPD). Nous ne vendons ni ne partageons ces informations avec des tiers.</p>
+
+    <h2>Destinataire des données</h2>
+    <p>Le formulaire n'envoie aucune donnée à un serveur, une base de données ou un prestataire tiers : lorsque vous le validez, votre propre logiciel de messagerie s'ouvre avec un e-mail pré-rempli à destination de hello@atelier47.fr. Seule l'équipe d'Atelier 47 reçoit et lit ce message ; aucun CRM ni outil d'analyse n'y a accès.</p>
+
+    <h2>Durée de conservation</h2>
+    <p>Les demandes qui n'aboutissent pas à une réservation sont supprimées au bout de douze mois. Les dossiers liés à des travaux effectivement réalisés sont conservés pendant la durée légale applicable aux documents de réparation et de garantie.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer les informations que nous détenons à votre sujet auprès du responsable de traitement identifié ci-dessus. Écrivez à <a href="mailto:hello@atelier47.fr">hello@atelier47.fr</a>, nous répondrons sous un mois.</p>
+
+    <p class="doc-back"><a class="link-underline" href="index.html">Retour à l'accueil</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-bottom">
+    <span>© 2026 Atelier 47 — Tous droits réservés.</span>
+    <span class="footer-legal">
+      <a href="legal.html">Mentions légales</a>
+      <a href="privacy.html">Confidentialité</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

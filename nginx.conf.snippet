@@ -1,0 +1,22 @@
+# En-têtes de sécurité HTTP — Nginx.
+# Nginx n'a pas de convention de fichier auto-détecté : collez ce bloc dans
+# le `server { }` qui sert ce site (souvent /etc/nginx/sites-available/…),
+# puis rechargez : sudo nginx -t && sudo systemctl reload nginx
+#
+# Pour les autres hébergeurs, voir les fichiers équivalents à la racine du
+# projet : _headers (Netlify / Cloudflare Pages), vercel.json (Vercel),
+# .htaccess (Apache).
+
+add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self' 'sha256-AG92/rS9LxOy+VcvZ6LZlyc4B8HYK/N0sNQm/Qs+zCo=' 'sha256-wciyPEsZmoKVzPt6vx5m03EWU27Pujk+aq5CJXpz2tY='; base-uri 'self'; object-src 'none'; form-action 'self' mailto:; connect-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+add_header X-Frame-Options "DENY" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), fullscreen=()" always;
+# Ajoutez "; preload" ci-dessous seulement après soumission du domaine sur
+# https://hstspreload.org/ — le retrait de cette liste est ensuite lent.
+add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
+
+# Type MIME correct pour les polices auto-hébergées.
+types {
+  font/woff2 woff2;
+}

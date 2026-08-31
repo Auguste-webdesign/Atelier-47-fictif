@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier 47 — Atelier de performance indépendant, Paris XI</title>
+<meta name="description" content="Entretien, préparation et restaurations complètes pour voitures de sport allemandes et italiennes. Diagnostics de niveau constructeur, résultats vérifiés au banc, Paris 11e.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Atelier 47 — Conçu pour ceux qui conduisent.">
+<meta property="og:description" content="Atelier de performance indépendant à Paris XI. Entretien, préparation, préparation moteur et restauration pour voitures allemandes et italiennes.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23fa8746' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<!--
+  En-têtes de sécurité — voir /server-config/ à la racine du projet pour les
+  en-têtes HTTP réels (frame-ancestors, HSTS, Permissions-Policy) à poser côté
+  hébergeur. Ce qui suit est ce qu'une balise <meta> peut réellement délivrer ;
+  frame-ancestors/sandbox/Permissions-Policy sont hors de portée des balises
+  meta et doivent venir du serveur.
+  connect-src est limité à 'self' : si un vrai FORM_ENDPOINT est branché sur un
+  domaine différent dans assets/js/main.js, ajoutez ce domaine ici.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self' 'sha256-AG92/rS9LxOy+VcvZ6LZlyc4B8HYK/N0sNQm/Qs+zCo='; base-uri 'self'; object-src 'none'; form-action 'self' mailto:; connect-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" as="image" href="assets/img/gate.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+(function () {
+  // Casse tout affichage en iframe cross-origin avant que la page ne rende quoi
+  // que ce soit — protection anti-clickjacking. Les en-têtes réels
+  // (frame-ancestors / X-Frame-Options), à poser côté hébergeur, restent la
+  // protection primaire ; voir server-config/ à la racine du projet.
+  if (self !== top) {
+    document.documentElement.style.display = 'none';
+    try { top.location = self.location; } catch (e) {}
+  }
+  // A deep link (/#contact) must not be blocked by the intro.
+  if (!window.location.hash) {
+    // Arm only: the scroll is locked by main.js, once the scrollbar it has to
+    // compensate for can actually be measured.
+    document.documentElement.className += " gate-armed";
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Atelier 47",
+  "description": "Atelier de performance indépendant pour voitures allemandes et italiennes. Entretien, préparation, préparation moteur et restauration.",
+  "image": "assets/img/hero.jpg",
+  "telephone": "+33184604747",
+  "email": "hello@atelier47.fr",
+  "inLanguage": "fr-FR",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "47 rue Oberkampf",
+    "postalCode": "75011",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+  ],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "reviewCount": "812" }
+}
+</script>
+
+</head>
+<body>
+<!-- ===== SCROLL REVEAL GATE ===== -->
+<div class="reveal-gate" id="reveal-gate" role="region" aria-label="Introduction">
+  <div class="gate-panel gate-panel-left" aria-hidden="true"><span class="gate-image"></span></div>
+  <div class="gate-panel gate-panel-right" aria-hidden="true"><span class="gate-image"></span></div>
+  <span class="gate-seam" id="gate-seam" aria-hidden="true"></span>
+
+  <div class="gate-hint" id="gate-hint">
+    <span class="gate-hint-label"><span class="gate-hint-rule" aria-hidden="true"></span>Faites défiler pour ouvrir l'atelier</span>
+    <span class="gate-hint-track" aria-hidden="true"><span class="gate-hint-fill" id="gate-fill"></span></span>
+  </div>
+
+  <button class="gate-skip" id="gate-skip" type="button">Passer l'intro</button>
+</div>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- ===== NAV ===== -->
+<header class="site-header" id="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#top" aria-label="Atelier 47 — accueil">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Atelier<span class="accent">47</span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#builds">Réalisations</a>
+      <a href="#process">Déroulement</a>
+      <a href="#garage">L'Atelier</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+33184604747">+33 1 84 60 47 47</a>
+      <a class="btn btn-primary btn-sm" href="#contact" data-book>Réserver un créneau</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu">
+        <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <nav aria-label="Navigation mobile">
+      <a href="#services">Services</a>
+      <a href="#builds">Réalisations</a>
+      <a href="#process">Déroulement</a>
+      <a href="#garage">L'Atelier</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="mobile-nav-foot">
+      <a class="header-phone" href="tel:+33184604747">+33 1 84 60 47 47</a>
+      <a class="btn btn-primary btn-sm" href="#contact" data-book>Réserver un créneau</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="assets/img/hero.jpg" alt="Voiture de sport sombre photographiée en contre-plongée trois-quarts avant, en studio" width="2400" height="1600" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-scrim hero-scrim-side" aria-hidden="true"></div>
+  <div class="hero-scrim hero-scrim-bottom" aria-hidden="true"></div>
+
+  <div class="shell hero-shell">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Atelier de performance indépendant — Paris XI</p>
+      <h1>Conçu<br>pour ceux<br><span class="accent">qui conduisent.</span></h1>
+      <p class="hero-lede">Entretien, préparation et restaurations complètes pour voitures de sport allemandes et italiennes. Diagnostics de niveau constructeur, résultats vérifiés au banc de puissance, et un atelier que vous êtes libre de visiter.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact" data-book>Prendre rendez-vous <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#services">Nos services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STAT STRIP ===== -->
+<section class="stats" aria-label="L'atelier en un coup d'œil">
+  <div class="shell stats-grid">
+    <div class="stat">
+      <span class="stat-value">14<span class="accent">+</span></span>
+      <span class="stat-label">Ans d'expérience</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">2&#8239;400<span class="accent">+</span></span>
+      <span class="stat-label">Véhicules entretenus</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">6</span>
+      <span class="stat-label">Techniciens certifiés</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">4.9<span class="accent">/5</span></span>
+      <span class="stat-label">812 avis clients</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section section-services" id="services">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head-main">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>01 — Services</p>
+        <h2>Tout<br>sous un même toit</h2>
+      </div>
+      <p class="section-head-aside">Chaque intervention est chiffrée avant que le moindre boulon ne soit touché, documentée en photos, et remise avec un carnet d'entretien complet.</p>
+    </div>
+
+    <div class="hairline-grid services-grid">
+      <a class="service-card" href="#contact" data-need="Entretien">
+        <div class="service-media">
+          <img src="assets/img/svc-1.jpg" alt="Technicien effectuant l'entretien programmé d'un véhicule" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="service-media-scrim" aria-hidden="true"></span>
+          <span class="service-no">/ 01</span>
+        </div>
+        <div class="service-body">
+          <h3>Entretien programmé</h3>
+          <p>Entretien aux intervalles constructeur, pièces d'origine ou supérieures, carnet d'entretien numérique tamponné.</p>
+          <span class="service-meta">À partir de 240 €</span>
+        </div>
+      </a>
+      <a class="service-card" href="#contact" data-need="Préparation">
+        <div class="service-media">
+          <img src="assets/img/svc-2.jpg" alt="Voiture de sport sur banc de puissance pendant une calibration ECU" width="1200" height="750" loading="lazy" decoding="async">
+          <span class="service-media-scrim" aria-hidden="true"></span>
+          <span class="service-no">/ 02</span>
+        </div>
+        <div class="service-body">
+          <h3>Préparation moteur</h3>
+          <p>Cartographie ECU sur mesure, développée sur notre banc de puissance 4 roues motrices — jamais une carte générique préétablie.</p>
+          <span class="service-meta">À partir de 900 €</span>
+        </div>
+      </a>
+      <a class="service-card" href="#contact" data-need="Restauration">
+        <div class="service-media">
+          <img src="assets/img/svc-3.jpg" alt="Pièces internes moteur disposées pendant une reconstruction" width="1200" height="1800" loading="lazy" decoding="async">
+          <span class="service-media-scrim" aria-hidden="true"></span>
+          <span class="service-no">/ 03</span>
+        </div>
+        <div class="service-body">
+          <h3>Moteur &amp; transmission</h3>
+          <p>Reconstructions, pièces internes forgées, travaux d'embrayage et de boîte de vitesses réalisés entièrement en interne.</p>
+          <span class="service-meta">Devis selon projet</span>
+        </div>
+      </a>
+      <a class="service-card" href="#contact" data-need="Freins">
+        <div class="service-media">
+          <img src="assets/img/svc-4.jpg" alt="Étrier et disque de frein pendant un montage gros freins" width="1200" height="1800" loading="lazy" decoding="async">
+          <span class="service-media-scrim" aria-hidden="true"></span>
+          <span class="service-no">/ 04</span>
+        </div>
+        <div class="service-body">
+          <h3>Freins &amp; suspension</h3>
+          <p>Kits gros freins, montage de combinés filetés et réglage de géométrie 4 roues adapté à votre conduite.</p>
+          <span class="service-meta">À partir de 680 €</span>
+        </div>
+      </a>
+      <a class="service-card" href="#contact" data-need="Diagnostic">
+        <div class="service-media">
+          <img src="assets/img/svc-5.jpg" alt="Valise de diagnostic connectée à un véhicule pendant un scan de pannes" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="service-media-scrim" aria-hidden="true"></span>
+          <span class="service-no">/ 05</span>
+        </div>
+        <div class="service-body">
+          <h3>Diagnostic</h3>
+          <p>Outils de niveau constructeur pour BMW, Porsche, Audi et Alfa. Les pannes sont tracées, jamais devinées.</p>
+          <span class="service-meta">20 premières minutes offertes</span>
+        </div>
+      </a>
+      <a class="service-card" href="#contact" data-need="Restauration">
+        <div class="service-media">
+          <img src="assets/img/svc-6.jpg" alt="Correction de peinture et esthétique sur un véhicule de collection" width="1200" height="1798" loading="lazy" decoding="async">
+          <span class="service-media-scrim" aria-hidden="true"></span>
+          <span class="service-no">/ 06</span>
+        </div>
+        <div class="service-body">
+          <h3>Restauration &amp; esthétique</h3>
+          <p>Carrosserie, correction de peinture, film de protection (PPF) et stockage longue durée pour véhicules de collection.</p>
+          <span class="service-meta">Sur rendez-vous</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE GARAGE ===== -->
+<section class="section section-garage" id="garage">
+  <div class="shell">
+    <div class="hairline-grid garage-grid">
+      <div class="garage-media">
+        <img src="assets/img/bay.jpg" alt="Technicien travaillant sous un véhicule levé sur un pont dans l'atelier" width="1600" height="1067" loading="lazy" decoding="async">
+      </div>
+      <div class="garage-copy">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>02 — L'Atelier</p>
+        <h2>Un atelier pensé<br>comme un laboratoire</h2>
+        <p class="garage-lede">Quatre postes climatisés, un banc de puissance 4 roues motrices interne, des valises de diagnostic constructeur pour BMW, Porsche, Audi et Alfa. Rien n'est sous-traité — la personne qui chiffre votre véhicule est celle qui y travaille.</p>
+        <div class="hairline-grid facts-grid">
+          <div class="fact"><span class="fact-k">4 postes</span><span class="fact-v">Climatisés</span></div>
+          <div class="fact"><span class="fact-k">1&#8239;200 ch</span><span class="fact-v">Capacité du banc</span></div>
+          <div class="fact"><span class="fact-k">24 mois</span><span class="fact-v">Garantie pièces &amp; main d'œuvre</span></div>
+          <div class="fact"><span class="fact-k">Portes ouvertes</span><span class="fact-v">Suivez les travaux sur votre véhicule</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BUILDS ===== -->
+<section class="section section-builds" id="builds">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head-main">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>03 — Réalisations récentes</p>
+        <h2>Sorties d'atelier</h2>
+      </div>
+      <a class="link-underline" href="#contact">Toutes nos réalisations</a>
+    </div>
+
+    <div class="builds-grid">
+      <article class="build build-feature">
+        <img src="assets/img/build-1.jpg" alt="BMW M4 Competition photographiée sous un éclairage latéral dramatique" width="1600" height="1200" loading="lazy" decoding="async">
+        <span class="build-scrim" aria-hidden="true"></span>
+        <div class="build-caption build-caption-feature">
+          <div class="build-caption-text">
+            <span class="build-tag">Stage 2 · Préparation moteur</span>
+            <h3>M4 Competition — 612 ch</h3>
+            <p>Pièces internes forgées, turbos renforcés, cartographie sur mesure. Neuf semaines d'atelier, vérifié au banc à 1,9 bar.</p>
+          </div>
+          <span class="build-index">01</span>
+        </div>
+      </article>
+
+      <div class="builds-column">
+        <article class="build">
+          <img src="assets/img/build-2.jpg" alt="Détail d'un compartiment moteur reconstruit après une remise à neuf complète" width="1200" height="676" loading="lazy" decoding="async">
+          <span class="build-scrim" aria-hidden="true"></span>
+          <div class="build-caption">
+            <span class="build-tag build-tag-sm">Restauration</span>
+            <h3>911 964 — remise à neuf complète</h3>
+          </div>
+        </article>
+        <article class="build">
+          <img src="assets/img/build-3.jpg" alt="Gros plan sur une roue et un ensemble freinage d'un véhicule préparé circuit" width="1200" height="1800" loading="lazy" decoding="async">
+          <span class="build-scrim" aria-hidden="true"></span>
+          <div class="build-caption">
+            <span class="build-tag build-tag-sm">Châssis</span>
+            <h3>Giulia QV — préparation circuit</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="section section-process" id="process">
+  <div class="shell">
+    <div class="process-grid">
+      <div class="process-aside">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>04 — Déroulement</p>
+        <h2>Du dépôt<br>à la remise des clés</h2>
+        <p class="process-lede">Quatre étapes, aucune surprise. Vous êtes informé à chacune d'elles, photos à l'appui.</p>
+      </div>
+      <ol class="process-list">
+        <li class="process-step">
+          <span class="process-no">01</span>
+          <div class="process-text">
+            <h3>Dépôt &amp; prise en charge</h3>
+            <p>Un technicien fait le tour du véhicule avec vous, note chaque remarque et photographie son état à l'arrivée.</p>
+          </div>
+          <span class="process-time">Jour 0</span>
+        </li>
+        <li class="process-step">
+          <span class="process-no">02</span>
+          <div class="process-text">
+            <h3>Diagnostic &amp; devis</h3>
+            <p>Scan complet des pannes et inspection. Vous recevez un devis écrit et détaillé avant toute autorisation de travaux.</p>
+          </div>
+          <span class="process-time">24 heures</span>
+        </li>
+        <li class="process-step">
+          <span class="process-no">03</span>
+          <div class="process-text">
+            <h3>Travaux en atelier</h3>
+            <p>Un seul technicien suit votre véhicule du début à la fin, avec des photos à chaque étape clé.</p>
+          </div>
+          <span class="process-time">2 à 10 jours</span>
+        </li>
+        <li class="process-step">
+          <span class="process-no">04</span>
+          <div class="process-text">
+            <h3>Essai routier &amp; remise</h3>
+            <p>Chaque véhicule est testé sur route et, si nécessaire, vérifié au banc. La remise inclut le rapport complet.</p>
+          </div>
+          <span class="process-time">Remise des clés</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING ===== -->
+<section class="booking" id="contact">
+  <div class="booking-media">
+    <img src="assets/img/cta.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+  </div>
+  <div class="booking-scrim" aria-hidden="true"></div>
+
+  <div class="shell booking-grid">
+    <div class="booking-copy">
+      <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>05 — Réservation</p>
+      <h2>Réservez votre créneau<br>cette semaine</h2>
+      <p class="booking-lede">Dites-nous quel véhicule et quel besoin. Nous répondons sous un jour ouvré avec un créneau de diagnostic et une estimation honnête.</p>
+      <div class="booking-info">
+        <span><strong>Lun — Ven</strong> 08:00 – 19:00</span>
+        <span><strong>Samedi</strong> 09:00 – 14:00</span>
+        <span><strong>Adresse</strong> <a href="https://www.openstreetmap.org/search?query=47%20rue%20Oberkampf%2C%2075011%20Paris" target="_blank" rel="noopener">47 rue Oberkampf, Paris</a></span>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <form id="booking-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label class="sr-only" for="f-name">Nom complet</label>
+            <input id="f-name" name="name" type="text" placeholder="Nom complet" autocomplete="name" required aria-describedby="e-name">
+            <p class="field-error" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label class="sr-only" for="f-phone">Téléphone</label>
+            <input id="f-phone" name="phone" type="tel" placeholder="Téléphone" autocomplete="tel" required aria-describedby="e-phone">
+            <p class="field-error" id="e-phone" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="sr-only" for="f-vehicle">Véhicule — marque, modèle, année</label>
+          <input id="f-vehicle" name="vehicle" type="text" placeholder="Véhicule — marque, modèle, année" required aria-describedby="e-vehicle">
+          <p class="field-error" id="e-vehicle" hidden></p>
+        </div>
+
+        <div class="chips" role="radiogroup" aria-label="De quoi le véhicule a-t-il besoin ?" id="need-chips">
+          <button class="chip is-on" type="button" role="radio" aria-checked="true" data-value="Entretien" tabindex="0">Entretien</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="Préparation" tabindex="-1">Préparation</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="Freins" tabindex="-1">Freins</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="Diagnostic" tabindex="-1">Diagnostic</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-value="Restauration" tabindex="-1">Restauration</button>
+        </div>
+        <input type="hidden" name="need" id="f-need" value="Entretien">
+
+        <div class="field">
+          <label class="sr-only" for="f-notes">Autre chose à nous signaler ?</label>
+          <textarea id="f-notes" name="notes" rows="3" placeholder="Autre chose à nous signaler ?"></textarea>
+        </div>
+
+        <!-- Piège à robots : invisible et inatteignable pour un visiteur réel
+             (masqué visuellement, aria-hidden, hors du parcours clavier), mais
+             qu'un script qui remplit tous les champs à l'aveugle renseignera.
+             Toute soumission avec ce champ non vide est traitée comme du spam. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="f-company" tabindex="-1">Ne pas remplir ce champ</label>
+          <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form-privacy-note">Vos coordonnées servent uniquement à traiter votre demande de rendez-vous et ne sont pas conservées au-delà. <a href="privacy.html">En savoir plus</a></p>
+
+        <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Demander un rendez-vous</button>
+        <p class="form-note" id="form-note">Aucun acompte requis · 20 minutes de diagnostic offertes</p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Atelier<span class="accent">47</span>
+      </div>
+      <p>Atelier de performance indépendant pour voitures allemandes et italiennes. Entretien, préparation, restauration. Paris, depuis 2012.</p>
+    </div>
+    <nav class="footer-col" aria-label="Atelier">
+      <span class="footer-heading">Atelier</span>
+      <a href="#services">Entretien</a><a href="#services">Performance</a><a href="#builds">Restauration</a><a href="#garage">Diagnostic</a>
+    </nav>
+    <nav class="footer-col" aria-label="Société">
+      <span class="footer-heading">Société</span>
+      <a href="#process">Déroulement</a><a href="#builds">Réalisations</a><a href="#garage">L'équipe</a><a href="#contact">Carrières</a>
+    </nav>
+    <div class="footer-col">
+      <span class="footer-heading">Contact</span>
+      <span>47 rue Oberkampf</span>
+      <span>75011 Paris</span>
+      <a href="tel:+33184604747">+33 1 84 60 47 47</a>
+      <a href="mailto:hello@atelier47.fr">hello@atelier47.fr</a>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <span>© 2026 Atelier 47 — Tous droits réservés.</span>
+    <span class="footer-legal">
+      <a href="legal.html">Mentions légales</a>
+      <a href="privacy.html">Confidentialité</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
